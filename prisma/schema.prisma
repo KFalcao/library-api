@@ -1,0 +1,50 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Book {
+  id String @id @default(uuid())
+  title String 
+  authorId String
+  author Author @relation(fields: [authorId], references: [id])
+  genreId String
+  genre Genre @relation(fields: [genreId], references: [id])
+  year Int?
+  pages Int?
+  rating Int?
+  synopsis String?
+  cover String?
+  status String?
+  currentPage Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  isbn String? @unique
+  notes String?
+
+  @@map("books")
+}
+
+model Genre {
+  id String @id @default(uuid())
+  genre String
+  book Book[]
+
+  @@map("genres")
+}
+
+model Author {
+  id String @id @default(uuid())
+  name String
+  books Book[]
+
+  @@map("authors")
+}
